@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emad Shokry Louis | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --bg-dark: #020617;
+            --bg-nav: rgba(2, 6, 23, 0.85);
+            --neon-blue: #00f3ff;
+            --neon-blue-dim: rgba(0, 243, 255, 0.2);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(0, 243, 255, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* CUSTOM CURSOR */
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        #cursor.hovering {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 243, 255, 0.1);
+        }
+
+        /* LOADING ANIMATION */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--bg-dark);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-circle {
+            width: 60px; height: 60px;
+            border: 3px solid var(--glass-border);
+            border-top: 3px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px var(--neon-blue-dim);
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* BACKGROUND PARTICLES */
+        #particles-js {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: -1;
+            background: linear-gradient(180deg, #020617 0%, #06122e 100%);
+        }
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background-image: 
+                linear-gradient(var(--glass-border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            z-index: -1;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 50px; }
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue-dim);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #fff;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -10px;
+            width: 50px; height: 3px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* GLASSMORPHISM CARDS */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            transition: var(--transition);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .glass-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue-dim);
+            transform: translateY(-5px);
+        }
+
+        /* HERO SECTION */
+        #hero {
+            align-items: flex-start;
+            position: relative;
+        }
+        .hero-name {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .hero-role {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            color: var(--neon-blue);
+            margin-bottom: 40px;
+            height: 40px; /* fixed height for typing */
+        }
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-primary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue-dim) inset, 0 0 10px var(--neon-blue-dim);
+        }
+        .btn-primary:hover {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        /* ABOUT SECTION */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* SKILLS SECTION */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .skill-category h3 {
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+        }
+        .skill-list {
+            list-style: none;
+        }
+        .skill-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-list li::before {
+            content: '▹';
+            color: var(--neon-blue);
+        }
+
+        /* PROJECTS SECTION */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .tag {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+            border-radius: 20px;
+            border: 1px solid var(--neon-blue-dim);
+        }
+
+        /* VOLUNTEERING TIMELINE */
+        .timeline {
+            border-left: 2px solid var(--glass-border);
+            padding-left: 30px;
+            margin-left: 20px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-dark);
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        .timeline-item h3 {
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+
+        /* ACHIEVEMENTS & INTERESTS */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .achievement-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .achievement-card h4 {
+            color: var(--text-main);
+            margin-top: 10px;
+        }
+
+        /* CONTACT SECTION */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .contact-item {
+            text-align: center;
+        }
+        .contact-item a {
+            color: var(--neon-blue);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .contact-item a:hover {
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--glass-border);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text-muted);
+            background: var(--bg-nav);
+        }
+
+        /* SCROLL REVEAL ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-name { font-size: 2.5rem; }
+            .hero-role { font-size: 1.5rem; }
+            nav { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            section { padding: 120px 5% 50px; }
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            #cursor { display: none; } /* Disable custom cursor on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor"></div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- BACKGROUND ANIMATIONS -->
+    <canvas id="particles-js"></canvas>
+    <div class="grid-overlay"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">E.S.L</div>
+        <ul class="nav-links">
+            <li><a href="#about" class="hover-target">About</a></li>
+            <li><a href="#skills" class="hover-target">Skills</a></li>
+            <li><a href="#projects" class="hover-target">Projects</a></li>
+            <li><a href="#experience" class="hover-target">Experience</a></li>
+            <li><a href="#education" class="hover-target">Education</a></li>
+            <li><a href="#contact" class="hover-target">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <h1 class="hero-name reveal">EMAD SHOKRY<br>LOUIS</h1>
+        <div class="hero-role reveal"><span id="typewriter"></span><span class="cursor">|</span></div>
+        <div class="btn-group reveal">
+            <a href="#projects" class="btn btn-primary hover-target">View Projects</a>
+            <a href="#contact" class="btn btn-primary hover-target">Contact Me</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title reveal">About Me</h2>
+        <div class="about-content glass-card reveal">
+            <div class="about-text">
+                <p>Computer Science student at Faculty of Computers and Information – Mansoura University with interests in Artificial Intelligence, Cybersecurity, Game Development, Algorithms, and Problem Solving.</p>
+                <p>Passionate about building interactive systems, solving logical challenges, and continuously learning modern technologies.</p>
+                <p>Strong analytical mindset with good teamwork and communication skills. Fast learner with strong interest in math, IQ games, and logical thinking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education">
+        <h2 class="section-title reveal">Education</h2>
+        <div class="glass-card reveal">
+            <h3 style="color: var(--neon-blue); font-size: 1.5rem; margin-bottom: 10px;">Faculty of Computers and Information – Mansoura University</h3>
+            <p style="font-size: 1.2rem; color: #fff; margin-bottom: 5px;">Bachelor’s Degree in Computer Science</p>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">Expected Graduation: 2028</p>
+            <div style="display: inline-block; padding: 5px 15px; border: 1px solid var(--neon-blue); border-radius: 20px; color: var(--neon-blue);">
+                GPA: 3.05
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title reveal">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="glass-card skill-category reveal">
+                <h3>Programming Languages</h3>
+                <ul class="skill-list">
+                    <li>C#</li>
+                    <li>Python</li>
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+            <div class="glass-card skill-category reveal">
+                <h3>Tools & Technologies</h3>
+                <ul class="skill-list">
+                    <li>Git & GitHub</li>
+                    <li>Cisco Packet Tracer</li>
+                    <li>Arduino & Tinkercad</li>
+                    <li>Canva</li>
+                </ul>
+            </div>
+            <div class="glass-card skill-category reveal">
+                <h3>Areas of Interest</h3>
+                <ul class="skill-list">
+                    <li>Artificial Intelligence</li>
+                    <li>Cybersecurity</li>
+                    <li>Game Development</li>
+                    <li>Algorithms & Problem Solving</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title reveal">Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="glass-card project-card reveal">
+                <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Bazaar Management System</h3>
+                <div class="project-tags">
+                    <span class="tag">C#</span>
+                    <span class="tag">File Storage Systems</span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    Developed a professional desktop management system for organizing bazaar supplies and inventory operations. The system helps track stock movement, manage employees’ performance, and improve inventory organization using efficient file-based storage systems rather than traditional databases.
+                </p>
+            </div>
+
+            <div class="glass-card project-card reveal">
+                <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Puzzle Game Using Search Algorithms</h3>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Algorithms</span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    Built an interactive puzzle game on a 16x16 grid designed to demonstrate the differences between searching algorithms and logical problem-solving techniques. The project focused on algorithm efficiency, step-by-step search visualization with manual controls, and analytical thinking.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VOLUNTEERING & EXPERIENCE -->
+    <section id="experience">
+        <h2 class="section-title reveal">Volunteering & Experience</h2>
+        <div class="timeline glass-card reveal">
+            <div class="timeline-item">
+                <h3>Hult Prize Participant – HR Team</h3>
+                <p style="color: var(--text-muted);">Participated in teamwork coordination and communication activities within the HR department.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>COP27 Volunteer</h3>
+                <p style="color: var(--text-muted);">Assisted with ticketing operations and attendee organization during the international conference.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>ITU GSR Volunteer</h3>
+                <p style="color: var(--text-muted);">Supported event logistics and printing operations during the conference.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Iron Star 2026 Volunteer</h3>
+                <p style="color: var(--text-muted);">Worked in the Water & Refreshment Area and Bagging Team to support participant organization and event operations.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>AUC Research Camp</h3>
+                <p style="color: var(--text-muted);">Completed training focused on scientific research basics and research methodologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & INTERESTS -->
+    <section id="achievements">
+        <h2 class="section-title reveal">Achievements & Interests</h2>
+        <div class="achievements-grid">
+            <div class="glass-card achievement-card reveal"><h4>Sudoku Enthusiast</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Rubik’s Cube Solver</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Fast Learner</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Teamwork Skills</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Runner</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Padel Player</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Cycling</h4></div>
+            <div class="glass-card achievement-card reveal"><h4>Math & Logic Problem Solving</h4></div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title reveal">Contact Me</h2>
+        <div class="glass-card reveal">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4 style="color: var(--text-muted); margin-bottom: 5px;">Location</h4>
+                    <p>Sharm El Sheikh, South Sinai, Egypt</p>
+                </div>
+                <div class="contact-item">
+                    <h4 style="color: var(--text-muted); margin-bottom: 5px;">Email</h4>
+                    <a href="mailto:emadshokry2005@gmail.com" class="hover-target">emadshokry2005@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h4 style="color: var(--text-muted); margin-bottom: 5px;">Phone</h4>
+                    <p>01095042524</p>
+                </div>
+                <div class="contact-item">
+                    <h4 style="color: var(--text-muted); margin-bottom: 5px;">Socials</h4>
+                    <a href="https://www.linkedin.com/in/emad-shokry" target="_blank" class="hover-target">LinkedIn</a> | 
+                    <a href="https://github.com/emadshokry" target="_blank" class="hover-target">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Designed with passion for technology and innovation. &copy; 2026 Emad Shokry Louis.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const hoverTargets = document.querySelectorAll('.hover-target, a, .glass-card, .btn');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            target.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        // Typewriter Effect
+        const words = ["AI Enthusiast", "Cybersecurity Learner", "Game Logic Developer", "Problem Solver"];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 50);
+            };
+            loopDeleting();
+        }
+
+        setTimeout(typingEffect, 1000);
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var j = 0; j < reveals.length; j++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[j].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[j].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Simple Canvas Particles
+        const canvas = document.getElementById("particles-js");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 243, 255, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 100; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+        
+        init();
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
+
+```
